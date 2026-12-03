@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DiafaneAI</title>
+  <script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
+  <link rel="stylesheet" href="taskpane.css" />
+</head>
+<body>
+  <header class="top">
+    <img src="icons/logo.png" alt="DiafaneAI" class="logo" />
+    <span class="tag">Word · MVP</span>
+  </header>
+
+  <div id="notOffice" class="card hidden">
+    <b>Diese Seite läuft nur in Word.</b>
+    <p class="muted small">Öffne sie als Add-in in Word Desktop oder Word Online (siehe Anleitung).</p>
+  </div>
+
+  <section id="userCard" class="card hidden">
+    <h2>Wer arbeitet hier?</h2>
+    <p class="muted">Der Name wird jedem Eintrag im Audit Trail zugeordnet.</p>
+    <div class="row">
+      <input id="userInput" type="text" placeholder="Vor- und Nachname" />
+      <button id="userSave" class="primary">Speichern</button>
+    </div>
+  </section>
+
+  <section class="status">
+    <div><span class="dot" id="srcDot"></span> <span id="srcStatus">Quellen: –</span></div>
+    <div class="muted small">Angemeldet als <b id="userName">–</b> · <a href="#" id="userChange">ändern</a> · <a href="#" id="settingsToggle">Einstellungen</a></div>
+  </section>
+
+  <section id="settings" class="card hidden">
+    <h3>Quellen-Server</h3>
+    <p class="muted small">Leer lassen = Demo-Modus (Quellen nur auf diesem Rechner). Mit Server kommen die Kopiervorgänge aus der Browser-Erweiterung (Chrome/Edge).</p>
+    <input id="serverUrl" type="url" placeholder="https://api.diafaneai.com" />
+    <input id="serverKey" type="password" placeholder="Zugangsschlüssel (optional)" style="margin-top:6px" />
+    <button id="serverSave" class="primary wide">Speichern &amp; verbinden</button>
+  </section>
+
+  <section id="demoCard" class="card">
+    <details>
+      <summary><b>Demo: KI- oder Web-Quelle erfassen</b></summary>
+      <p class="muted small">Simuliert die Browser-Erweiterung: Text, der hier erfasst und danach ins Dokument eingefügt wird, wird als KI bzw. Website erkannt.</p>
+      <div class="row">
+        <select id="demoPlatform">
+          <option value="ai|ChatGPT">ChatGPT</option>
+          <option value="ai|Claude">Claude</option>
+          <option value="ai|Microsoft Copilot">Microsoft Copilot</option>
+          <option value="ai|Gemini">Gemini</option>
+          <option value="web|Website">Website</option>
+        </select>
+      </div>
+      <input id="demoPrompt" type="text" placeholder="Prompt (optional) bzw. Website-Adresse" style="margin-top:6px" />
+      <textarea id="demoText" rows="4" placeholder="Antwort der KI / Text der Website hier einfügen"></textarea>
+      <button id="demoAdd" class="primary wide">Als Quelle erfassen</button>
+      <div id="demoMsg" class="small muted"></div>
+    </details>
+  </section>
+
+  <div class="card">
+    <h3>Endtext – Zusammensetzung (Zeichen)</h3>
+    <div class="bar" id="compBar"></div>
+    <div class="legend" id="compLegend"></div>
+  </div>
+
+  <div class="card">
+    <div class="row between">
+      <h3>Herkunft pro Wort</h3>
+      <span class="small muted" id="provTs"></span>
+    </div>
+    <div class="provlegend">
+      <span class="p-ai">KI</span><span class="p-human">Mensch</span><span class="p-web">Website</span>
+      <span class="p-unknown">Eingefügt, unbekannt</span><span class="p-pre">Bereits vorhanden</span>
+      <span class="w-mixed">KI-Wort geändert</span>
+    </div>
+    <div id="prov" class="prov"></div>
+    <div id="provInfo" class="provinfo muted">Tippe auf ein Wort, um seine Herkunft zu sehen.</div>
+    <div class="row" style="margin-top:8px">
+      <button id="markBtn" class="ghost">Im Dokument markieren</button>
+      <button id="unmarkBtn" class="ghost">Markierung entfernen</button>
+    </div>
+    <div class="muted small" style="margin-top:4px">Markieren färbt den Text in Word ein (Hervorhebung). „Entfernen“ löscht alle Hervorhebungen im Dokument.</div>
+  </div>
+
+  <div class="card">
+    <h3>Entscheidung / Freigabe</h3>
+    <div id="approvalStatus"></div>
+    <button id="approveBtn" class="primary wide">Dokument freigeben (menschliche Entscheidung)</button>
+  </div>
+
+  <div class="card">
+    <div class="row between">
+      <h3>Audit Trail</h3>
+      <span id="integrity" class="small"></span>
+    </div>
+    <ul id="trail" class="trail"></ul>
+    <button id="copyCsv" class="ghost wide">Audit Trail kopieren (für Excel)</button>
+  </div>
+
+  <footer>
+    <span class="muted small">Der Audit Trail wird im Word-Dokument selbst gespeichert.</span>
+    <a href="#" id="resetBtn" class="muted small">Audit Trail dieses Dokuments zurücksetzen</a>
+  </footer>
+
+  <script type="module" src="taskpane.js"></script>
+</body>
+</html>
